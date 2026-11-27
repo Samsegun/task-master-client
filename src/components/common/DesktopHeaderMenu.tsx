@@ -1,3 +1,4 @@
+import type { AuthStatus } from "@/lib/apiTypes";
 import { getGreeting } from "@/lib/utils";
 import { LogOutIcon } from "lucide-react";
 import { useNavigate } from "react-router";
@@ -12,23 +13,11 @@ import {
 import Avatar from "./Avatar";
 import PageTitle from "./PageTitle";
 
-type User =
-    | {
-          id: string;
-          email: string;
-          username: string;
-          role: "USER" | "MODERATOR" | "ADMIN" | "SUPER_ADMIN";
-          isVerified: boolean;
-          firstName: string;
-          lasttName: string;
-      }
-    | undefined;
-
 function DesktopHeaderMenu({
     user,
     logout,
 }: {
-    user: User;
+    user: AuthStatus["data"] | null | undefined;
     logout: () => void;
 }) {
     const navigate = useNavigate();
