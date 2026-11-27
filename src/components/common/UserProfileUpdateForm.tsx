@@ -23,12 +23,14 @@ function UserProfileUpdateForm() {
         defaultValues: {
             email: user?.email || "",
             firstName: user?.firstName || "",
-            lastName: user?.lasttName || "",
+            lastName: user?.lastName || "",
             username: user?.username || "",
         },
     });
 
     const updateUserProfileMutation = useUpdateUserProfile();
+
+    console.log(user);
 
     if (isError) return <ErrorUi error={customErr} />;
 
