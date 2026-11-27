@@ -4,6 +4,7 @@ import type {
     ProjectRole,
     Projects,
 } from "@/lib/apiTypes";
+import { getErrorMessage } from "@/lib/errorUtils";
 import type {
     AddMemberDetails,
     ProjectDetails,
@@ -266,32 +267,14 @@ export const useAddProjectMember = (projectId: string) => {
             // addProjectMember(projectId, payLoad),
             inviteProjectMember(projectId, payLoad),
         onSuccess: async () => {
-            // await queryClient.invalidateQueries({
-            //     queryKey: ["projectMembers", projectId, "members"],
-            // });
+            console.log("invite success");
 
-            // await queryClient.invalidateQueries({
-            //     queryKey: ["project", projectId],
-            // });
-
-            // await queryClient.invalidateQueries({
-            //     queryKey: ["projects"],
-            // });
-
-            // await queryClient.invalidateQueries({
-            //     queryKey: ["tasks"],
-            // });
-
-            // await queryClient.invalidateQueries({
-            //     queryKey: ["myTasks"],
-            // });
-
-            // toast.success("Project member added");
             toast.success("An invitation mail has been sent to user");
         },
         onError: (err: any) => {
+            console.log("invite error: ", err);
             toast.error(
-                err.response.data.error.message || "Failed to invite Member",
+                getErrorMessage(err) || "Failed to add member to project",
             );
         },
     });

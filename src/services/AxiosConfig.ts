@@ -18,9 +18,10 @@ interface ApiErrorResponse {
 }
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const STATE_CHANGING_METHODS = new Set(["post", "put", "patch", "delete"]);
 
-const createApiClient = () =>
-    axios.create({
+const createApiClient = () => {
+    const client = axios.create({
         baseURL: API_BASE_URL,
         timeout: 10000,
         headers: {
@@ -28,6 +29,17 @@ const createApiClient = () =>
         },
         withCredentials: true,
     });
+
+    client.interceptors.request.use((config) => {
+        if (STATE_CHANGING_METHODS.has(config.method?.toLowerCase() ?? "")) {
+            config.headers.set("X-CSRF-Protection", "1");
+        }
+
+        return config;
+    });
+
+    return client;
+};
 
 const axiosInstance = createApiClient();
 const refreshTokenClient = createApiClient();
