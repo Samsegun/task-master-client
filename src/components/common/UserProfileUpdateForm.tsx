@@ -30,8 +30,6 @@ function UserProfileUpdateForm() {
 
     const updateUserProfileMutation = useUpdateUserProfile();
 
-    console.log(user);
-
     if (isError) return <ErrorUi error={customErr} />;
 
     function onSubmit(data: UpdateProfileFormData) {
